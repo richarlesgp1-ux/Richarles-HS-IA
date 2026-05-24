@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richarles HS IA</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#070707;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* FUNDO ANIMADO */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(red 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:mover 10s linear infinite;
+    opacity:0.15;
+}
+
+@keyframes mover{
+    0%{
+        transform:translate(0,0);
+    }
+
+    100%{
+        transform:translate(-100px,-100px);
+    }
+}
+
+.container{
+    position:relative;
+    width:95%;
+    max-width:450px;
+    background:#111;
+    border:2px solid red;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 30px red;
+    z-index:10;
+}
+
+.logo{
+    text-align:center;
+    font-size:32px;
+    font-weight:bold;
+    color:red;
+    margin-bottom:5px;
+    text-shadow:0 0 15px red;
+}
+
+.sub{
+    text-align:center;
+    color:#bbb;
+    margin-bottom:25px;
+}
+
+input, select{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+    background:#1e1e1e;
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:red;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 20px red;
+}
+
+.resultado{
+    margin-top:25px;
+    display:none;
+}
+
+.card{
+    background:#1a1a1a;
+    padding:14px;
+    border-radius:12px;
+    margin-top:12px;
+    border-left:5px solid red;
+    font-size:17px;
+    word-break:break-word;
+}
+
+.titulo{
+    color:red;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.copy{
+    margin-top:20px;
+    background:#ff0000;
+}
+
+.loading{
+    display:none;
+    text-align:center;
+    margin-top:20px;
+    color:red;
+    font-weight:bold;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        opacity:0.3;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0.3;
+    }
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#777;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">Richarles HS IA</div>
+
+<div class="sub">
+IA de Sensibilidade Automática
+</div>
+
+<input type="text" id="celular" placeholder="Digite o nome do celular">
+
+<select id="modo">
+<option>Modo Capa</option>
+<option>Modo X1</option>
+<option>Modo Campeonato</option>
+<option>Modo Rush</option>
+</select>
+
+<button onclick="gerar()">GERAR SENSIBILIDADE</button>
+
+<div class="loading" id="loading">
+ANALISANDO CELULAR...
+</div>
+
+<div class="resultado" id="resultado">
+
+<h2 class="titulo">SENSIBILIDADE PERFEITA</h2>
+
+<div class="card" id="geral"></div>
+<div class="card" id="ponto"></div>
+<div class="card" id="mira2x"></div>
+<div class="card" id="mira4x"></div>
+<div class="card" id="awm"></div>
+<div class="card" id="olhadinha"></div>
+<div class="card" id="dpi"></div>
+<div class="card" id="hud"></div>
+<div class="card" id="fps"></div>
+
+<button class="copy" onclick="copiar()">
+COPIAR SENSIBILIDADE
+</button>
+
+</div>
+
+<div class="footer">
+Richarles HS IA © 2026
+</div>
+
+</div>
+
+<script>
+
+function numero(min,max){
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function gerar(){
+
+    let celular = document.getElementById("celular").value;
+
+    if(celular == ""){
+        alert("Digite o nome do celular");
+        return;
+    }
+
+    document.getElementById("loading").style.display="block";
+    document.getElementById("resultado").style.display="none";
+
+    setTimeout(()=>{
+
+        let geral = numero(170,200);
+        let ponto = numero(160,200);
+        let mira2x = numero(150,190);
+        let mira4x = numero(130,180);
+        let awm = numero(80,140);
+        let olhadinha = numero(120,180);
+        let dpi = numero(700,1000);
+        let fps = numero(60,120);
+
+        // LISTA DE HUDS
+        let huds = [
+
+        "#FFHUDT6O3jiHvU3VPo7eO",
+        "#FFHUDT6O3jiTG4gxPo7eP",
+        "#FFHUDT6O3jo9PUcZPo7eO",
+        "#FFHUDT6O3jjRP1K5Po7eO",
+        "#FFHUDT6O3jiZ3FupPo7eO",
+        "#FFHUDT6O3jj8y3WRPo7eO"
+
+        ];
+
+        // ESCOLHE HUD ALEATÓRIA
+        let hudAleatoria =
+        huds[Math.floor(Math.random() * huds.length)];
+
+        document.getElementById("loading").style.display="none";
+        document.getElementById("resultado").style.display="block";
+
+        document.getElementById("geral").innerHTML =
+        "🎯 Geral: " + geral;
+
+        document.getElementById("ponto").innerHTML =
+        "🔴 Ponto Vermelho: " + ponto;
+
+        document.getElementById("mira2x").innerHTML =
+        "🔍 Mira 2x: " + mira2x;
+
+        document.getElementById("mira4x").innerHTML =
+        "📌 Mira 4x: " + mira4x;
+
+        document.getElementById("awm").innerHTML =
+        "💥 AWM: " + awm;
+
+        document.getElementById("olhadinha").innerHTML =
+        "👀 Olhadinha: " + olhadinha;
+
+        document.getElementById("dpi").innerHTML =
+        "⚡ DPI Ideal: " + dpi;
+
+        document.getElementById("hud").innerHTML =
+        "🎮 HUD PRO PLAYER: " + hudAleatoria;
+
+        document.getElementById("fps").innerHTML =
+        "🚀 FPS Detectado: " + fps + " FPS";
+
+    },2000);
+
+}
+
+function copiar(){
+
+    let texto =
+    document.getElementById("geral").innerText + "\n" +
+    document.getElementById("ponto").innerText + "\n" +
+    document.getElementById("mira2x").innerText + "\n" +
+    document.getElementById("mira4x").innerText + "\n" +
+    document.getElementById("awm").innerText + "\n" +
+    document.getElementById("olhadinha").innerText + "\n" +
+    document.getElementById("dpi").innerText + "\n" +
+    document.getElementById("hud").innerText;
+
+    navigator.clipboard.writeText(texto);
+
+    alert("Sensibilidade copiada!");
+}
+
+</script>
+
+</body>
+</html>
